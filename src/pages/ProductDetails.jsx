@@ -60,7 +60,7 @@ function ProductDetails() {
       <div className="product-detail-layout">
         <div className="product-gallery">
           <div className="product-main-image">{images[selectedImage] ? <img src={images[selectedImage]} alt={product.name} /> : <span aria-hidden="true"><ShoppingBag size={48} /></span>}</div>
-          {images.length > 1 && <div className="product-thumbnails">{images.map((image, index) => <button key={`${image}-${index}`} className={index === selectedImage ? 'active' : ''} onClick={() => setSelectedImage(index)} aria-label={`View image ${index + 1}`}><img src={image} alt="" /></button>)}</div>}
+          {images.length > 1 && <div className="product-thumbnails">{images.map((image, index) => <button key={`${image}-${index}`} className={index === selectedImage ? 'active' : ''} onClick={() => setSelectedImage(index)} aria-label={`View image ${index + 1}`}><img src={image} alt="" loading="lazy" decoding="async" /></button>)}</div>}
         </div>
         <div className="product-detail-copy">
           <span className="store-kicker">{product.brand?.name || 'GLAMORA BEAUTY'}</span>

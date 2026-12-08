@@ -61,7 +61,7 @@ function Cart() {
             {cart.items.map((item) => {
               const product = item.product || {}
               return <article className="cart-item" key={item._id}>
-                <Link to={`/products/${product._id}`} className="cart-item-image">{productImage(product) ? <img src={productImage(product)} alt={product.name} /> : <ShoppingBag size={24} />}</Link>
+                <Link to={`/products/${product._id}`} className="cart-item-image">{productImage(product) ? <img src={productImage(product)} alt={product.name} loading="lazy" decoding="async" /> : <ShoppingBag size={24} />}</Link>
                 <div className="cart-item-copy"><Link to={`/products/${product._id}`}><h2>{product.name || 'Product'}</h2></Link><p>{product.brand?.name || 'Glamora beauty'}{item.shade ? ` · ${item.shade}` : ''}</p><strong>₹{Number(item.price).toLocaleString('en-IN')}</strong></div>
                 <div className="cart-item-quantity"><button disabled={busyId === item._id || item.quantity <= 1} onClick={() => changeQuantity(item, item.quantity - 1)} aria-label="Decrease quantity"><Minus size={13} /></button><span>{item.quantity}</span><button disabled={busyId === item._id} onClick={() => changeQuantity(item, item.quantity + 1)} aria-label="Increase quantity"><Plus size={13} /></button></div>
                 <strong className="cart-item-total">₹{(item.price * item.quantity).toLocaleString('en-IN')}</strong>

@@ -9,6 +9,10 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(201,60,126,.28);outline-offset:2px}
 #root{min-height:100vh}
+.route-loading{min-height:100vh;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.route-loading:before{content:'';width:18px;height:18px;border:2px solid #efc7d8;border-top-color:#bd2c69;border-radius:50%;animation:store-spin .8s linear infinite}
+.route-loading{grid-auto-flow:column;gap:10px}
+@media(prefers-reduced-motion:reduce){.route-loading:before{animation:none}}
 .store-shell{min-height:100vh;background:var(--page);color:var(--text)}
 .store-main{min-height:50vh}
 .store-page{max-width:1200px;margin:0 auto;padding:40px 28px 20px}

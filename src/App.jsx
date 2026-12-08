@@ -1,32 +1,33 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import AdminDashboard from './admin/AdminDashboard'
 import './App.css'
 import { login } from './services/api'
-import AdminNavbar from './components/Navbar'
-import Sidebar from './components/Sidebar'
-import StoreNavbar from './components/StoreNavbar'
-import StoreFooter from './components/StoreFooter'
-import Chatbot from './components/Chatbot'
 import PasswordField from './components/PasswordField'
-import Home from './pages/Home'
-import Products from './pages/Products'
-import ProductDetails from './pages/ProductDetails'
-import Categories from './pages/Categories'
-import Brands from './pages/Brands'
-import Login from './pages/Login'
-import ResetPassword from './pages/ResetPassword'
-import Register from './pages/Register'
-import Cart from './pages/Cart'
-import Wishlist from './pages/Wishlist'
-import Checkout from './pages/Checkout'
-import PaymentSuccess from './pages/PaymentSuccess'
-import Invoice from './pages/Invoice'
-import MyOrders from './pages/MyOrders'
-import Profile from './pages/Profile'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/useAuth'
 import { ThemeProvider } from './context/ThemeContext'
+
+const AdminDashboard = lazy(() => import('./admin/AdminDashboard'))
+const AdminNavbar = lazy(() => import('./components/Navbar'))
+const Sidebar = lazy(() => import('./components/Sidebar'))
+const StoreNavbar = lazy(() => import('./components/StoreNavbar'))
+const StoreFooter = lazy(() => import('./components/StoreFooter'))
+const Chatbot = lazy(() => import('./components/Chatbot'))
+const Home = lazy(() => import('./pages/Home'))
+const Products = lazy(() => import('./pages/Products'))
+const ProductDetails = lazy(() => import('./pages/ProductDetails'))
+const Categories = lazy(() => import('./pages/Categories'))
+const Brands = lazy(() => import('./pages/Brands'))
+const Login = lazy(() => import('./pages/Login'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const Register = lazy(() => import('./pages/Register'))
+const Cart = lazy(() => import('./pages/Cart'))
+const Wishlist = lazy(() => import('./pages/Wishlist'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'))
+const Invoice = lazy(() => import('./pages/Invoice'))
+const MyOrders = lazy(() => import('./pages/MyOrders'))
+const Profile = lazy(() => import('./pages/Profile'))
 
 const sectionPaths = {
   Dashboard: '/admin/dashboard',
@@ -175,7 +176,9 @@ function App() {
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <ApplicationRoutes />
+          <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Loading page…</div>}>
+            <ApplicationRoutes />
+          </Suspense>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

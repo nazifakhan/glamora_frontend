@@ -168,7 +168,7 @@ function MyOrders() {
                   const feedback = reviewFeedback[String(productId)]
                   return <article className="order-product" key={`${order._id}-${productId || index}`}>
                     <div className="order-product-image">
-                      {productImage(product || {}) ? <img src={productImage(product)} alt={item.name} /> : <ShoppingBag size={24} />}
+                      {productImage(product || {}) ? <img src={productImage(product)} alt={item.name} loading="lazy" decoding="async" /> : <ShoppingBag size={24} />}
                     </div>
                     <div className="order-product-info">
                       {productId && product
