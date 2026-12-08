@@ -1,0 +1,2 @@
+.theme-control{display:flex;align-items:center;gap:6px;border:1px solid #eee3e9;border-radius:18px;padding:7px 10px;color:#8e1e4c;background:#fff;font-size:10px}
+[data-theme="dark"] .theme-control{border-color:#49313f;color:#f7edf2;background:#30242e}

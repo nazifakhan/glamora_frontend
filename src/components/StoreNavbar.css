@@ -1,0 +1,25 @@
+.store-header{position:sticky;top:0;z-index:30;background:var(--surface);box-shadow:0 3px 22px rgba(104,24,61,.07)}
+.store-announcement{height:27px;background:linear-gradient(90deg,#f9e3ed,#fff4f8);color:#77304e;text-align:center;font-size:10px;letter-spacing:.25px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.store-announcement span{margin:0 7px;color:#dc4385}
+.store-nav-wrap{height:72px;max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;gap:34px}
+.store-logo{display:flex;align-items:center;gap:8px;color:var(--accent-strong);text-decoration:none;font:600 24px/1 'Playfair Display',Georgia,serif;white-space:nowrap}
+.store-logo-mark{font:30px/1 Georgia,serif;color:#dd4486}
+.store-logo small{display:block;margin-top:5px;font:700 7px/1 'DM Sans',sans-serif;letter-spacing:1.55px;color:var(--muted)}
+.store-links{display:flex;align-items:center;gap:25px;margin-left:auto}
+.store-links a{font-size:12px;color:var(--text);text-decoration:none;transition:color .2s}
+.store-links a:hover,.store-links a.active{color:var(--accent);font-weight:600}
+.store-links .store-mobile-account{display:none}
+.store-search{height:37px;width:min(245px,22vw);border:1px solid var(--line);border-radius:22px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--muted);background:var(--surface-soft)}
+.store-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:11px}
+.store-search input::placeholder{color:var(--muted)}
+.store-search button,.store-icon-button,.store-menu-toggle{border:0;background:transparent;color:var(--accent-strong);display:grid;place-items:center}
+.store-search button{padding:3px}
+.store-actions{display:flex;align-items:center;gap:14px}
+.store-icon-button{position:relative;text-decoration:none;padding:4px;transition:transform .2s}
+.store-icon-button:hover{transform:translateY(-2px);color:var(--accent)}
+.store-badge{position:absolute;top:-5px;right:-7px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:20px;background:#d82870;color:#fff;font-size:9px}
+.store-account-button{border:1px solid var(--line);background:transparent;color:var(--text);height:34px;padding:0 10px;border-radius:18px;display:flex;align-items:center;gap:6px;text-decoration:none;font-size:11px;white-space:nowrap}
+.store-menu-toggle{display:none}
+@media(max-width:900px){.store-nav-wrap{gap:16px;padding:0 20px}.store-links{gap:14px}.store-search{width:190px}.store-actions{gap:9px}}
+@media(max-width:700px){.store-announcement{font-size:9px;padding:0 8px}.store-nav-wrap{height:62px;padding:0 12px;gap:5px}.store-logo{font-size:19px;margin-right:auto}.store-logo-mark{font-size:26px}.store-menu-toggle{display:grid;order:3;padding:5px}.store-links{display:none;position:absolute;top:89px;left:0;right:0;background:var(--surface);padding:18px 22px 22px;box-shadow:0 12px 18px rgba(70,18,42,.1);flex-direction:column;align-items:flex-start;gap:18px}.store-links.is-open{display:flex}.store-links .store-mobile-account{display:inline-block}.store-search{order:2;width:min(31vw,145px);height:34px;padding:0 7px;gap:4px}.store-search input{font-size:10px}.store-actions{order:2;gap:5px}.store-actions .store-icon-button:first-child,.store-account-button{display:none}.store-actions .store-icon-button:nth-child(2){display:none}}
+@media(max-width:360px){.store-announcement{font-size:8px}.store-nav-wrap{padding:0 8px;gap:3px}.store-logo{font-size:17px}.store-logo-mark{font-size:24px}.store-search{width:29vw}}

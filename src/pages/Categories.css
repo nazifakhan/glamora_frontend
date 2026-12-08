@@ -1,0 +1,11 @@
+.categories-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.category-tile{min-height:255px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);text-decoration:none;box-shadow:0 6px 20px rgba(114,29,67,.04);transition:transform .2s,box-shadow .2s}
+.category-tile:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(114,29,67,.1)}
+.category-tile-image{height:143px;display:grid;place-items:center;color:#c34a7c;background:linear-gradient(140deg,#fff1f7,#f5cddf);overflow:hidden}
+.category-tile-image img{width:100%;height:100%;object-fit:cover}
+.category-tile>div:last-child{padding:14px 16px}
+.category-tile h2{margin:0 0 5px;font:600 19px 'Playfair Display',Georgia,serif}
+.category-tile p{margin:0 0 9px;min-height:31px;color:var(--muted);font-size:10px;line-height:1.5}
+.category-tile span{display:flex;align-items:center;gap:5px;color:var(--accent);font-size:10px;font-weight:600}
+@media(max-width:800px){.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.categories-grid{gap:11px}.category-tile{min-height:238px}.category-tile-image{height:118px}.category-tile>div:last-child{padding:12px}.category-tile h2{font-size:17px}}

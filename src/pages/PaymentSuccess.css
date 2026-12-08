@@ -1,0 +1,8 @@
+.payment-success-page{display:flex;align-items:center;flex-direction:column;padding-top:68px}
+.payment-success-card{width:min(100%,600px);padding:38px 42px;border:1px solid var(--line);border-radius:17px;background:var(--surface);text-align:center;box-shadow:0 12px 35px rgba(111,25,61,.07)}
+.success-check{width:64px;height:64px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;background:#39b65b;color:white;box-shadow:0 0 0 9px #e6f7eb}
+.payment-success-card h1{margin:8px 0;color:var(--text);font:600 clamp(26px,4vw,36px)/1.2 'Playfair Display',Georgia,serif}
+.payment-success-card>p{color:var(--muted);font-size:12px}
+.success-order-info{max-width:370px;margin:23px auto;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:11px;text-align:left;font-size:10px}.success-order-info span{color:var(--muted)}.success-order-info b{text-align:right;overflow-wrap:anywhere}.success-order-info .order-status{text-transform:capitalize;color:var(--accent)}
+.success-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}.success-email-note{color:var(--muted);font-size:9px;text-align:center}
+@media(max-width:500px){.payment-success-page{padding-top:38px}.payment-success-card{padding:30px 19px}}

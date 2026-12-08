@@ -1,0 +1,5 @@
+.register-card{width:min(100%,470px);padding-top:30px;padding-bottom:30px}
+.register-card .auth-form{gap:12px}
+.register-card .store-label{position:relative}
+.optional-label{position:absolute;right:0;color:var(--muted);font-size:9px;font-weight:400}
+@media(max-width:500px){.register-card{padding-top:25px;padding-bottom:24px}}

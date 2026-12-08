@@ -1,0 +1,10 @@
+.brands-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.brand-tile{min-height:225px;padding:24px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-align:center;text-decoration:none;display:flex;align-items:center;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.brand-tile:hover{transform:translateY(-3px);box-shadow:0 11px 22px rgba(116,28,66,.09)}
+.brand-logo{width:82px;height:82px;margin-bottom:12px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#ba4174;background:linear-gradient(145deg,#fff,#f8dce8);overflow:hidden}
+.brand-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.brand-tile h2{margin:0 0 6px;font:600 18px 'Playfair Display',Georgia,serif}
+.brand-tile p{min-height:35px;margin:0 0 10px;color:var(--muted);font-size:10px;line-height:1.55}
+.brand-tile>span{display:flex;align-items:center;gap:4px;color:var(--accent);font-size:10px;font-weight:600}
+@media(max-width:850px){.brands-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.brands-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.brand-tile{padding:18px 12px;min-height:210px}}

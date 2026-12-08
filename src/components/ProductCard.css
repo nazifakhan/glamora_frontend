@@ -1,0 +1,18 @@
+.product-card{min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden;box-shadow:0 5px 18px rgba(114,29,67,.045);transition:transform .22s,box-shadow .22s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(114,29,67,.12)}
+.product-card-visual{position:relative;height:220px;background:linear-gradient(145deg,#fff1f7,#f8dce8);overflow:hidden}
+.product-image-link{height:100%;display:grid;place-items:center;text-decoration:none}
+.product-image-link img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.product-card:hover .product-image-link img{transform:scale(1.045)}
+.product-image-placeholder{width:100%;height:100%;display:grid;place-items:center;color:#c8618d;background:radial-gradient(circle at 50% 40%,#fff 0,#f9dbe8 65%,#f3c7d9 100%)}
+.product-discount{position:absolute;top:12px;left:12px;background:#dc317a;color:white;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.25px}
+.product-wish-button{position:absolute;top:10px;right:10px;width:33px;height:33px;border:1px solid #fff;background:rgba(255,255,255,.88);color:#96224f;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.product-wish-button:hover{background:#a02458;color:#fff;transform:scale(1.05)}.product-wish-button.is-wishlisted{color:#e11d48}.product-wish-button.is-wishlisted:hover{background:#e11d48;color:#fff}.product-wish-button:disabled{opacity:.7;cursor:wait}
+.product-card-info{padding:13px 14px 14px}
+.product-card-brand{margin:0 0 4px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.product-card-name{display:block;min-height:37px;color:var(--text);font:600 15px/1.3 'Playfair Display',Georgia,serif;text-decoration:none}
+.product-card-name:hover{color:var(--accent)}
+.product-rating{display:flex;align-items:center;gap:4px;margin:6px 0 9px;color:#e5a227;font-size:10px}.product-rating span{color:var(--muted)}
+.product-price-row{display:flex;align-items:center;gap:8px;margin-bottom:11px}.product-price-row strong{color:var(--accent-strong);font-size:15px}.product-price-row del{color:var(--muted);font-size:10px}
+.product-add-button{height:35px;width:100%;border:0;border-radius:8px;display:flex;justify-content:center;align-items:center;gap:7px;background:linear-gradient(110deg,#dd3a83,#ad235b);color:white;font-size:11px;font-weight:600;transition:filter .15s,transform .15s}.product-add-button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+@media(max-width:520px){.product-card-visual{height:175px}.product-card-info{padding:11px}}
