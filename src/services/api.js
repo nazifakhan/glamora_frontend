@@ -44,6 +44,10 @@ export function requestPasswordReset(email) {
   return request('/auth/forgot-password', { method: 'POST', body: { email } })
 }
 
+export function verifyPasswordResetCode({ email, code }) {
+  return request('/auth/verify-reset-code', { method: 'POST', body: { email, code } })
+}
+
 export function resetPassword({ token, password }) {
   return request('/auth/reset-password', { method: 'POST', body: { token, password } })
 }
