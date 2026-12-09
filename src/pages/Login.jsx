@@ -43,7 +43,6 @@ function Login() {
         <form onSubmit={submit} className="auth-form">
           <label className="store-label">Email address<input className="store-input" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
           <PasswordField label="Password" className="store-label" inputClassName="store-input" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" />
-          <Link className="auth-forgot-link" to="/reset-password">Forgot Password?</Link>
           {error && <p className="store-inline-error" role="alert">{error}</p>}
           <button className="store-button auth-submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}<ArrowRight size={16} /></button>
         </form>

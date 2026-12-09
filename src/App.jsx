@@ -19,7 +19,6 @@ const ProductDetails = lazy(() => import('./pages/ProductDetails'))
 const Categories = lazy(() => import('./pages/Categories'))
 const Brands = lazy(() => import('./pages/Brands'))
 const Login = lazy(() => import('./pages/Login'))
-const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const Register = lazy(() => import('./pages/Register'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Wishlist = lazy(() => import('./pages/Wishlist'))
@@ -144,7 +143,6 @@ function Storefront() {
           <Route path="/categories" element={<Categories />} />
           <Route path="/brands" element={<Brands />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/register" element={<Register />} />
           <Route path="/cart" element={<RequireCustomer><Cart /></RequireCustomer>} />
           <Route path="/wishlist" element={<RequireCustomer><Wishlist /></RequireCustomer>} />
