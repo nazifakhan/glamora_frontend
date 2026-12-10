@@ -11,7 +11,7 @@ function singularTitle(title) {
   return ({ Categories: 'Category', Brands: 'Brand', Products: 'Product', Coupons: 'Coupon', Banners: 'Banner', Orders: 'Order', Payments: 'Payment', Reviews: 'Review', Users: 'User' })[title] || title
 }
 
-export function EntityForm({ fields, values, onChange, onSubmit, onCancel, submitting, error, lookups = {} }) {
+export function EntityForm({ fields, values, onChange, onSubmit, onCancel, submitting, error, lookups = {}, children }) {
   return (
     <form className="entity-form" onSubmit={onSubmit} noValidate>
       <div className="form-grid">
@@ -73,6 +73,7 @@ export function EntityForm({ fields, values, onChange, onSubmit, onCancel, submi
           )
         })}
       </div>
+      {children}
       {error && <p className="form-error" role="alert">{error}</p>}
       <div className="form-actions">
         <button type="button" className="button button-outline" onClick={onCancel}>Cancel</button>
