@@ -31,6 +31,7 @@ function normalize(item) {
       shade.hexCode || '',
       shade.price ?? item.discountPrice ?? item.price ?? '',
       shade.stock ?? 0,
+      shade.image || '',
     ].join(' | ')).join('\n') : '',
     images: Array.isArray(item.images) ? item.images.join('\n') : '',
     description: item.description || '',
@@ -44,8 +45,8 @@ function serialize(values) {
   const optionalNumber = (value) => value === '' ? undefined : Number(value)
   const splitValues = (value) => value.split(/[,\n]/).map((part) => part.trim()).filter(Boolean)
   const shades = values.shades.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
-    const [name, hexCode, price, stock] = line.split('|').map((part) => part.trim())
-    return { name, hexCode, price: Number(price), stock: Number(stock || 0) }
+    const [name, hexCode, price, stock, image] = line.split('|').map((part) => part.trim())
+    return { name, hexCode, price: Number(price), stock: Number(stock || 0), ...(image ? { image } : {}) }
   })
   return {
     name: values.name.trim(),
@@ -75,10 +76,11 @@ function validate(values) {
   if (values.stock === '' || !Number.isInteger(Number(values.stock)) || Number(values.stock) < 0) return 'Stock must be a whole number of 0 or more.'
   const shadeLines = values.shades.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
   for (const line of shadeLines) {
-    const [name, hexCode, price, stock] = line.split('|').map((part) => part.trim())
+    const [name, hexCode, price, stock, image] = line.split('|').map((part) => part.trim())
     if (!name || !/^#[0-9a-f]{6}$/i.test(hexCode || '')) return 'Each color option needs a name and a valid 6-digit hex color.'
     if (price === undefined || price === '' || !Number.isFinite(Number(price)) || Number(price) < 0) return 'Each color option needs a valid price of 0 or more.'
     if (stock !== undefined && stock !== '' && (!Number.isInteger(Number(stock)) || Number(stock) < 0)) return 'Color option stock must be a whole number of 0 or more.'
+    if (image && !/^https?:\/\/\S+$/i.test(image)) return 'Each shade image must be a valid URL starting with http:// or https://.'
   }
   const images = values.images.split(/[\n,]/).map((value) => value.trim()).filter(Boolean)
   if (images.some((value) => !/^https?:\/\/\S+$/i.test(value))) return 'Each image must be a valid URL starting with http:// or https://.'

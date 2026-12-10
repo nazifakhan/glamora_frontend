@@ -3,7 +3,7 @@ import { ArrowLeft, Heart, ShoppingBag, Star } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { createResource, getResource } from '../services/api'
-import { productPrice } from '../services/product'
+import { productGalleryImages, productPrice } from '../services/product'
 import './ProductDetails.css'
 
 function ProductDetails() {
@@ -27,7 +27,9 @@ function ProductDetails() {
         if (!active) return
         setProduct(productData)
         setReviews(reviewData || [])
-        if (productData.shades?.length) setShade(productData.shades[0].name)
+        setShade(productData.shades?.[0]?.name || '')
+        setSelectedImage(0)
+        setQuantity(1)
       })
       .catch((requestError) => { if (active) setError(requestError.message) })
       .finally(() => { if (active) setLoading(false) })
@@ -50,16 +52,17 @@ function ProductDetails() {
 
   if (loading) return <section className="store-page"><div className="store-loading">Loading product…</div></section>
   if (error || !product) return <section className="store-page"><p className="store-error">{error || 'Product not found.'}</p><Link className="store-button" to="/products"><ArrowLeft size={15} /> Back to shop</Link></section>
-  const selectedShade = product.shades?.find((item) => item.name === shade)
-  const images = product.images || []
-  const currentPrice = Number(selectedShade?.price || productPrice(product))
+  const selectedShade = product.shades?.find((item) => item.name === shade) || product.shades?.[0]
+  const images = productGalleryImages(product, selectedShade)
+  const stock = Number(selectedShade?.stock ?? product.stock ?? 0)
+  const currentPrice = Number(selectedShade?.price ?? productPrice(product))
 
   return (
     <section className="store-page product-details-page">
       <div className="product-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/products">Shop</Link><span>/</span>{product.name}</div>
       <div className="product-detail-layout">
         <div className="product-gallery">
-          <div className="product-main-image">{images[selectedImage] ? <img src={images[selectedImage]} alt={product.name} /> : <span aria-hidden="true"><ShoppingBag size={48} /></span>}</div>
+          <div className="product-main-image">{images[selectedImage] ? <img src={images[selectedImage]} alt={`${product.name}${selectedShade?.name ? ` - ${selectedShade.name}` : ''}`} /> : <span aria-hidden="true"><ShoppingBag size={48} /></span>}</div>
           {images.length > 1 && <div className="product-thumbnails">{images.map((image, index) => <button key={`${image}-${index}`} className={index === selectedImage ? 'active' : ''} onClick={() => setSelectedImage(index)} aria-label={`View image ${index + 1}`}><img src={image} alt="" loading="lazy" decoding="async" /></button>)}</div>}
         </div>
         <div className="product-detail-copy">
@@ -68,9 +71,9 @@ function ProductDetails() {
           <div className="detail-rating"><span><Star size={15} fill="currentColor" /> {Number(product.rating || 0).toFixed(1)}</span><a href="#product-reviews">{product.totalReviews || reviews.length} reviews</a></div>
           <div className="detail-price"><strong>₹{currentPrice.toLocaleString('en-IN')}</strong>{Number(product.price) > currentPrice && <del>₹{Number(product.price).toLocaleString('en-IN')}</del>}{Number(product.discountPercentage) > 0 && <span>{Math.round(product.discountPercentage)}% off</span>}</div>
           <p className="detail-description">{product.description}</p>
-          {product.shades?.length > 0 && <fieldset className="shade-options"><legend>Choose a shade {shade && <span>· {shade}</span>}</legend><div>{product.shades.map((item) => <button key={item.name} className={shade === item.name ? 'selected' : ''} onClick={() => setShade(item.name)} disabled={item.stock === 0} title={`${item.name}${item.stock === 0 ? ' - out of stock' : ''}`}><i style={{ backgroundColor: item.hexCode || '#d65682' }} />{item.name}</button>)}</div></fieldset>}
-          <div className="product-stock">{product.stock > 0 ? `${product.stock} in stock` : 'Currently out of stock'}</div>
-          <div className="product-detail-actions"><div className="quantity-control"><button onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">−</button><span>{quantity}</span><button onClick={() => setQuantity((value) => Math.min(product.stock || 1, value + 1))} aria-label="Increase quantity">+</button></div><button className="store-button" disabled={product.stock < 1} onClick={() => addItem('/cart', { productId: id, quantity, shade: shade || undefined })}><ShoppingBag size={16} /> Add to bag</button><button className="detail-wish" onClick={() => addItem('/wishlist', { productId: id })} aria-label="Add to wishlist"><Heart size={18} /></button></div>
+          {product.shades?.length > 0 && <fieldset className="shade-options"><legend>Choose a shade {selectedShade?.name && <span>· {selectedShade.name}</span>}</legend><div>{product.shades.map((item) => <button type="button" key={item._id || item.name} className={selectedShade?.name === item.name ? 'selected' : ''} onClick={() => { setShade(item.name); setSelectedImage(0); setQuantity(1); setMessage('') }} aria-pressed={selectedShade?.name === item.name} disabled={item.stock === 0} title={`${item.name}${item.stock === 0 ? ' - out of stock' : ''}`}><i style={{ backgroundColor: item.hexCode || '#d65682' }} />{item.name}</button>)}</div></fieldset>}
+          <div className="product-stock">{stock > 0 ? `${stock} in stock` : 'Currently out of stock'}</div>
+          <div className="product-detail-actions"><div className="quantity-control"><button onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">−</button><span>{quantity}</span><button disabled={quantity >= stock} onClick={() => setQuantity((value) => Math.min(stock, value + 1))} aria-label="Increase quantity">+</button></div><button className="store-button" disabled={stock < 1} onClick={() => addItem('/cart', { productId: id, quantity, shade: selectedShade?.name || undefined })}><ShoppingBag size={16} /> Add to bag</button><button className="detail-wish" onClick={() => addItem('/wishlist', { productId: id })} aria-label="Add to wishlist"><Heart size={18} /></button></div>
           {message && <p className="detail-feedback" role="status">{message}</p>}
         </div>
       </div>
