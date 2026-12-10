@@ -17,6 +17,22 @@ const productLookups = [
   { key: 'brands', endpoint: '/brands' },
 ]
 
+function categoryFilterOptions(lookups) {
+  return [
+    { value: '', label: 'All categories' },
+    ...(lookups.categories || []).map((category) => ({
+      value: category._id || category.id,
+      label: category.name,
+    })),
+  ]
+}
+
+function matchesCategory(product, categoryId) {
+  if (!categoryId) return true
+  const productCategoryId = product.category?._id || product.category?.id || product.category
+  return productCategoryId === categoryId
+}
+
 function normalize(item) {
   return {
     name: item.name || '',
@@ -88,7 +104,7 @@ function validate(values) {
 }
 
 function Product({ token }) {
-  return <ResourceManager token={token} title="Products" description="Keep your beauty shelves stocked with all the good things." endpoint="/products" fields={[]} columns={columns} FormComponent={ProductForm} defaults={{ name: '', category: '', brand: '', price: '', discountPrice: '', discountPercentage: 0, stock: 0, shades: '', images: '', description: '', ingredients: '', skinType: '', status: true }} normalize={normalize} serialize={serialize} validate={validate} lookups={productLookups} />
+  return <ResourceManager token={token} title="Products" description="Keep your beauty shelves stocked with all the good things." endpoint="/products" fields={[]} columns={columns} FormComponent={ProductForm} defaults={{ name: '', category: '', brand: '', price: '', discountPrice: '', discountPercentage: 0, stock: 0, shades: '', images: '', description: '', ingredients: '', skinType: '', status: true }} normalize={normalize} serialize={serialize} validate={validate} lookups={productLookups} filterOptions={categoryFilterOptions} filterRow={(product, categoryId) => matchesCategory(product, categoryId)} />
 }
 
 export default Product

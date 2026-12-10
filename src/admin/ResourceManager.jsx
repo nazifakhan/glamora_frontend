@@ -229,6 +229,7 @@ function ResourceManager({ token, title, description, endpoint, columns, FormCom
   const visibleError = [pageError, lookupError].filter(Boolean).join(' ')
   const hasActions = Boolean(renderActions || canEdit || canDelete)
   const columnCount = columns.length + 1 + Number(hasActions)
+  const resolvedFilterOptions = typeof filterOptions === 'function' ? filterOptions(lookups) : filterOptions
 
   return (
     <div className="resource-page">
@@ -255,11 +256,11 @@ function ResourceManager({ token, title, description, endpoint, columns, FormCom
         <div className="table-toolbar">
           <div className="table-count"><span className="count-dot" /> {filteredRows.length} {filteredRows.length === 1 ? 'entry' : 'entries'}</div>
           <div className="table-toolbar-actions">
-            {filterOptions.length > 0 && (
+            {resolvedFilterOptions.length > 0 && (
               <label className="table-filter">
                 <span className="visually-hidden">Filter {title.toLowerCase()}</span>
                 <select value={filterValue} onChange={(event) => setFilterValue(event.target.value)} aria-label={`Filter ${title.toLowerCase()}`}>
-                  {filterOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  {resolvedFilterOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
             )}
